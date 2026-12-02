@@ -293,8 +293,8 @@
             "description": "Spend attributed to each model, month to date.",
             "example": [
               {
-                "model": "anthropic/claude-sonnet-4",
-                "usd": 1.25
+                "usd": 1.25,
+                "model": "anthropic/claude-sonnet-4"
               }
             ],
             "items": {
@@ -964,7 +964,7 @@
             ]
           },
           "reserved_memory_byte_sec": {
-            "description": "Reserved memory usage in byte-seconds: max_ram_gb while running, or for a Sprite running with dynamic memory the memory its host measures it holding.",
+            "description": "Reserved memory usage in byte-seconds: configured GiB converted to bytes while running, or for a Sprite running with dynamic memory the memory its host measures it holding.",
             "example": 3865470566400,
             "type": "number"
           },
@@ -1273,7 +1273,7 @@
             ]
           },
           "partial": {
-            "description": "True when a retained-storage estimate is incomplete or historical minute records are missing. Totals include the available measurements. The optional suspend storage breakdown reports its own coverage with a null value.",
+            "description": "True when the requested period extends past the last settled UTC minute (five-minute publication delay), a retained-storage estimate is incomplete, or recording gaps were detected. Totals include the available measurements. The optional suspend storage breakdown reports its own coverage with a null value.",
             "type": "boolean"
           },
           "start": {
@@ -1934,8 +1934,8 @@
             "example": {
               "disabled": false,
               "limit_usd": 60,
-              "remaining_usd": 53,
-              "usage_usd": 7
+              "usage_usd": 7,
+              "remaining_usd": 53
             }
           }
         },
@@ -2152,8 +2152,8 @@
             "description": "Usage from the Sprites gateway's own telemetry. It lags ingestion and may differ from the provider's balance.",
             "example": {
               "daily_usd": 0.42,
-              "monthly_usd": 8.75,
-              "weekly_usd": 2.1
+              "weekly_usd": 2.1,
+              "monthly_usd": 8.75
             }
           }
         },
@@ -2616,7 +2616,7 @@
   },
   "info": {
     "title": "Sprites API",
-    "version": "0.1.70",
+    "version": "0.1.90",
     "x-sprite-env-version": "0.0.5"
   },
   "openapi": "3.1.0",
