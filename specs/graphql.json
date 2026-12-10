@@ -7078,6 +7078,12 @@
         "interfaces": null,
         "enumValues": [
           {
+            "name": "DNS_TIMEOUT",
+            "description": "DNS resolution timed out",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
             "name": "IPV6_NOT_FOUND",
             "description": "No AAAA records were found for your domain",
             "isDeprecated": false,
@@ -7182,12 +7188,6 @@
           {
             "name": "ACME_DNS_TXT_CONFLICT_CLOUDFLARE",
             "description": "Cloudflare is adding TXT records that conflict with ACME DNS validation",
-            "isDeprecated": false,
-            "deprecationReason": null
-          },
-          {
-            "name": "DNS_TIMEOUT",
-            "description": "DNS resolution timed out",
             "isDeprecated": false,
             "deprecationReason": null
           }
@@ -21073,6 +21073,12 @@
           {
             "name": "machines",
             "description": "App with only machines",
+            "isDeprecated": false,
+            "deprecationReason": null
+          },
+          {
+            "name": "nodeproxy",
+            "description": "Legacy Nodeproxy application",
             "isDeprecated": false,
             "deprecationReason": null
           },
