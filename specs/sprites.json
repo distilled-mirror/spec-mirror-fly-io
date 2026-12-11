@@ -2435,6 +2435,9 @@
             "$ref": "#/components/schemas/SpriteRunningStatus",
             "description": "The sprite's status, on sprite states"
           },
+          "stop_reason": {
+            "$ref": "#/components/schemas/StopReason"
+          },
           "timestamp": {
             "description": "When the heartbeat was sent, on heartbeats",
             "format": "date-time",
@@ -2517,6 +2520,29 @@
           "start"
         ],
         "type": "object"
+      },
+      "StopReason": {
+        "description": "Why the Sprite is stopped, while that holds.",
+        "properties": {
+          "at": {
+            "format": "date-time",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reason": {
+            "$ref": "#/components/schemas/StopReasonKind"
+          }
+        },
+        "required": [],
+        "type": "object"
+      },
+      "StopReasonKind": {
+        "enum": [
+          "spend_limit"
+        ],
+        "type": "string"
       },
       "TextError": {
         "description": "An error message as plain text",
