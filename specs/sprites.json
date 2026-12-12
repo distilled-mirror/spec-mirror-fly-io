@@ -2722,6 +2722,10 @@
             "description": "Resident bytes of the Sprite's own FlyFS segments multiplied by observed running seconds.",
             "type": "number"
           },
+          "image_storage_byte_sec": {
+            "description": "Byte-seconds of the custom images the organization holds: the sum, over the bucket, of each held image's own stored size. An image imported by several organizations counts in full for each. Platform images are free and are never counted. An image keeps counting until its data is deleted, which for a private image can be some time after it is released. Present only on organization totals (no group_by, cluster_id or Sprite), and only while image storage is being measured. An image whose size is not measured yet is left out and sets partial.",
+            "type": "number"
+          },
           "last_recorded_at": {
             "description": "Latest observation in the bucket, or null if none exists.",
             "format": "date-time",
@@ -2896,7 +2900,7 @@
             ]
           },
           "partial": {
-            "description": "True when the requested period extends past the last settled UTC minute (five-minute publication delay), a retained-storage estimate is incomplete, or recording gaps were detected. Totals include the available measurements. The optional suspend storage breakdown reports its own coverage with a null value.",
+            "description": "True when the requested period extends past the last settled UTC minute (five-minute publication delay), a retained-storage estimate is incomplete, a held custom image has no measured size yet, or recording gaps were detected. Totals include the available measurements. The optional suspend storage breakdown reports its own coverage with a null value.",
             "type": "boolean"
           },
           "start": {
