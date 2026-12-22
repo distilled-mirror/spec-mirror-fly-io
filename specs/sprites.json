@@ -4340,7 +4340,7 @@
     },
     "/v1/oauth/connections/{id}": {
       "delete": {
-        "description": "Delete a connector and its encrypted credentials.",
+        "description": "Delete a connector and its encrypted credentials. A managed OpenRouter connector that still holds prepaid credit is kept and answers 409.",
         "operationId": "delete_connector",
         "parameters": [
           {
@@ -4405,6 +4405,16 @@
               }
             },
             "description": "Not Found"
+          },
+          "409": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MessageError"
+                }
+              }
+            },
+            "description": "Conflict"
           },
           "429": {
             "content": {
